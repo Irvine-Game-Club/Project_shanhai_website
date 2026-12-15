@@ -7,10 +7,15 @@ site = Path(__file__).resolve().parents[1]
 class Parser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        for k in ("src","href"):
+        if "data-panel" in a:
+            assert f'<dialog id="{a["data-panel"]}"' in html
+        for k in ("src","href","srcset"):
             if k not in a:
                 continue
             u = urlsplit(a[k])
+            if u.scheme=="mailto":
+                assert u.path=="pawfunstudios@gmail.com"
+                continue
             if u.scheme:
                 assert u.hostname=="pawfunstudios.com"
                 continue
@@ -30,6 +35,14 @@ for current in pages:
     assert html.count('rel="alternate"')==6
     if current.name.startswith("index"):
         assert html.count('class="card"')==len(games) and html.count('class="dot"')==len(games)
+        assert html.count("<dialog ") == 5 and html.count('data-panel=') == 7
+        assert html.count('mailto:pawfunstudios@gmail.com')==4
+        assert 'aria-controls="primary"' in html and 'id="primary"' in html
+        assert 'srcset="img/shanhai_mobile_bg_121_full12.png"' in html
+        ids = re.findall(r'\bid="([^"]+)"',html)
+        assert len(ids)==len(set(ids))
+        for target in re.findall(r'aria-labelledby="([^"]+)"',html):
+            assert target in ids
     if current.name.startswith("shanhai"):
         assert html.index("location.hostname")<html.index("await fetch")
         assert 'location.hash==="#alpha"' in html

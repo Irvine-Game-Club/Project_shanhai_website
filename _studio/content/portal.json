@@ -8,7 +8,9 @@
       "art": "img/computer_bg.png",
       "character": "img/npc_cat_idle.gif",
       "logo": "img/title.png",
-      "page": "shanhai"
+      "page": "shanhai",
+      "mobile": "img/shanhai_mobile_bg_121_full12.png",
+      "cover": "img/fenghuang_web.gif"
     },
     {
       "id": "02"
@@ -65,6 +67,44 @@
       "Más noticias",
       "Siguiente",
       "Anterior"
+    ]
+  },
+  "navigation": {
+    "en": [
+      "Menu",
+      "Our games",
+      "Studio news",
+      "Back to top"
+    ],
+    "zh-Hans": [
+      "菜单",
+      "发行游戏",
+      "工作室动态",
+      "返回顶部"
+    ],
+    "zh-Hant": [
+      "選單",
+      "發行遊戲",
+      "工作室動態",
+      "回到頂端"
+    ],
+    "ja": [
+      "メニュー",
+      "ゲーム一覧",
+      "最新情報",
+      "ページ上部へ"
+    ],
+    "ko": [
+      "메뉴",
+      "게임 목록",
+      "스튜디오 소식",
+      "맨 위로"
+    ],
+    "es": [
+      "Menú",
+      "Nuestros juegos",
+      "Noticias",
+      "Volver arriba"
     ]
   }
 }

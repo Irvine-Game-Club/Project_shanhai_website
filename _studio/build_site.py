@@ -16,10 +16,11 @@ def read(p):
 
 
 sys.path.insert(0,str(ROOT/"_studio"))
-import portal
+import portal, studio
 portal_data = read(src/"portal.json")
 catalog = read(src/"content.json")
 ui = read(src/"alpha.json")
+studio_labels = read(src/"studio.json")
 languages = catalog["translations"]
 posts = {p.stem: read(p) for p in sorted((src/"posts").glob("*.json"), reverse=True)}
 original = (tpl/"shanhai.html").read_text("utf8")
@@ -82,7 +83,8 @@ for lang,t in languages.items():
         cta = f'<a class="button" href="{file("shanhai",lang)}#alpha">{esc(labels[0])} →</a>'
         pages[file(page,lang)] = page_html(page,lang,title,"<article>"+entry+cta+"</article>")
     pages[file("blog",lang)] = page_html("blog",lang,t[2],'<div class="items">'+"".join(entries)+"</div>")
-    pages[file("index",lang)] = portal.build(portal_data,lang,languages,ui,file,links,entries)
+    pages[file("index",lang)] = portal.build(portal_data,lang,languages,ui,file,links,entries,studio_labels[lang])
+(out/"pawfun-stars.svg").write_text(studio.starfield(),encoding="utf8")
 for asset in ("portal.css","portal.js"):
     shutil.copyfile(tpl/asset,out/asset)
 for name,html in pages.items():
