@@ -1,5 +1,5 @@
 from html import escape as e
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from random import Random
 
 contact = "pawfunstudios@gmail.com"
@@ -14,11 +14,23 @@ def starfield():
 <g fill="url(#glow)"><circle cx="64" cy="30" r="9"/><circle cx="458" cy="200" r="12"/><circle cx="720" cy="312" r="10"/></g></svg>"""
 
 
-def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow):
+def social_row(accounts):
+    icons = []
+    for name, url in accounts.items():
+        icon = f'<img src="img/social/{e(name.lower())}.svg" alt="{e(name)}" width="22" height="22">'
+        if url:
+            parsed = urlsplit(url)
+            if parsed.scheme != "https" or not parsed.hostname or parsed.username:
+                raise ValueError("Expected a public HTTPS URL for "+name)
+            icons.append(f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{icon}</a>')
+        else:
+            icons.append(f'<span aria-disabled="true">{icon}</span>')
+    return '<div class="social">'+"".join(icons)+'</div>'
+
+
+def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow,accounts):
     (about,partnerships,help_title,privacy,intro,first,invite,q1,a1,q2,a2,privacy_text,
      games,guide_text,close,studio,support,business,careers,job_text,biz_text,slogan,pitch) = map(e,labels)
-    def action(target,label):
-        return f'<button type="button" data-panel="{target}">{label}</button>'
     def panel(key,title,content):
         return f"""<dialog id="{key}" aria-labelledby="{key}-title">
         <form method="dialog"><button aria-label="{close}">×</button></form>
@@ -26,11 +38,13 @@ def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow):
     def mail(subject):
         return f'<a class="contact" href="mailto:{contact}?subject={quote("PawFun Studios - "+subject)}">{contact}{arrow}</a>'
     panels = [
-        panel("about",about,f'<p>{intro}</p><a class="contact" href="{game}">{first}{arrow}</a>'),
-        panel("careers",careers,f'<p>{job_text}</p>'+mail("Careers")),
-        panel("business",partnerships,f'<p>{biz_text}</p>'+mail("Game demo or partnership")),
-        panel("help",help_title,f'<h3>{q1}</h3><p>{a1}</p><a class="contact" href="{game}#alpha">{alpha}{arrow}</a><h3>{q2}</h3><p>{a2}</p><a class="contact" href="{guide}">{guide_text}{arrow}</a>'),
-        panel("email-info",privacy,f'<p>{privacy_text}</p>'+mail("Alpha - Email preferences"))
+        panel("about",about,f"""<p>{intro}</p><a class="contact" href="{game}">{first}{arrow}</a>
+        <details><summary>{careers}</summary><p>{job_text}</p>{mail("Careers")}</details>
+        <details><summary>{help_title}</summary><h3>{q1}</h3><p>{a1}</p>
+        <a class="contact" href="{game}#alpha">{alpha}{arrow}</a>
+        <h3>{q2}</h3><p>{a2}</p><a class="contact" href="{guide}">{guide_text}{arrow}</a></details>
+        <details><summary>{privacy}</summary><p>{privacy_text}</p>{mail("Alpha - Email preferences")}</details>"""),
+        panel("business",partnerships,f'<p>{biz_text}</p>'+mail("Game demo or partnership"))
     ]
     return f"""<section class="cosmos" id="studio" aria-label="{studio}">
     <div class="wrap gateways">
@@ -43,8 +57,7 @@ def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow):
     </div></section>
     <footer><div class="wrap foot">
     <div class="sitemap">
-    <div aria-label="{studio}"><a href="#home">{home}</a><a href="#games">{games}</a><a href="{blog}">{e(nav[2])}</a>{action("about",about)}</div>
-    <div aria-label="{support}">{action("careers",careers)}{action("business",business)}{action("help",help_title)}{action("email-info",privacy)}</div>
-    </div>{logo}<a class="mail" href="mailto:{contact}">{contact}</a>
+    <a href="#home">{home}</a><a href="#games">{e(nav[1])}</a><a href="{blog}">{e(nav[2])}</a><a href="#studio">{studio}</a>
+    </div>{social_row(accounts)}{logo}<a class="mail" href="mailto:{contact}">{contact}</a>
     <small>© PawFun Studios</small><a class="up" href="#home" aria-label="{back}">{arrow}</a>
     </div></footer>{''.join(panels)}"""

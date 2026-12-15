@@ -6,7 +6,7 @@ globe = """<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="c
 arrow = """<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>"""
 
 
-def build(data,lang,languages,ui,file,links,entries,labels):
+def build(data,lang,languages,ui,file,links,entries,labels,accounts):
     t = languages[lang]
     home,visit,soon,more,nxt,prev = map(e,data["labels"][lang])
     menu, directory, journal, back = map(e,data["navigation"][lang])
@@ -14,7 +14,7 @@ def build(data,lang,languages,ui,file,links,entries,labels):
     options = "".join(f'<a lang="{k}" hreflang="{k}" href="{file("index",k)}" aria-current="{str(k==lang).lower()}">{e(v[0])}</a>' for k,v in languages.items())
     blog = file("blog",lang)
     footer = studio.build(labels,t,home,e(ui[lang][0]),file("shanhai",lang),blog,
-                          file("post-playtest-feedback",lang),back,logo,arrow)
+                          file("post-playtest-feedback",lang),back,logo,arrow,accounts)
     slides,cards,dots = [],[],[]
     for i,g in enumerate(data["games"]):
         num = f"{i+1:02}"

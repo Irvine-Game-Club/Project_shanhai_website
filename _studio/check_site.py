@@ -17,7 +17,7 @@ class Parser(HTMLParser):
                 assert u.path=="pawfunstudios@gmail.com"
                 continue
             if u.scheme:
-                assert u.hostname=="pawfunstudios.com"
+                assert u.hostname=="pawfunstudios.com" or (k=="href" and a.get("target")=="_blank" and a[k] in accounts.values())
                 continue
             target = site/u.path if u.path else current
             assert target.is_file(), target
@@ -25,6 +25,7 @@ class Parser(HTMLParser):
                 dest = target.read_text("utf8")
                 assert f'id="{u.fragment}"' in dest or (u.fragment=="alpha" and "openAlphaModal();" in dest)
 
+accounts = json.loads((site/"_studio/content/social.json").read_text("utf8"))
 pages = list(site.glob("*.html"))
 games = json.loads((site/"_studio/content/portal.json").read_text("utf8"))["games"]
 assert len(pages)>=24
@@ -36,9 +37,13 @@ for current in pages:
     if current.name.startswith("index"):
         assert html.count('class="card"')==len(games) and html.count('class="dot"')==len(games)
         assert 'class="gate partnerships" data-panel="business"' in html
-        assert 'data-panel="careers"' in html and 'class="gate join"' not in html
+        assert 'class="gate join"' not in html
+        top = html.split('<nav id="primary">')[1].split('</nav>')[0]
+        bottom = html.split('<div class="sitemap">')[1].split('</div>')[0]
+        assert re.sub(r' aria-current="location"', '',top)==bottom.strip()
+        assert html.count('src="img/social/') == 7
         assert html.split('class="wrap gateways">',1)[1].split('</section>',1)[0].count("<small>")==2
-        assert html.count("<dialog ") == 5 and html.count('data-panel=') == 7
+        assert html.count("<dialog ") == 2 and html.count('data-panel=') == 2
         assert html.count('mailto:pawfunstudios@gmail.com')==4
         assert 'aria-controls="primary"' in html and 'id="primary"' in html
         assert 'srcset="img/shanhai_mobile_bg_121_full12.png"' in html

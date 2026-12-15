@@ -1,7 +1,7 @@
 const slides = [...document.querySelectorAll('.slide')];
 const dots = [...document.querySelectorAll('.dot')];
 const hero = document.querySelector('.hero');
-const languages = document.querySelector('details');
+const languages = document.querySelector('header details');
 const toggle = document.querySelector('.toggle');
 const nav = document.querySelector('#primary');
 const games = document.querySelector('#games');
