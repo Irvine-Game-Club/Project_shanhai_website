@@ -22,4 +22,4 @@ git diff --check
 
 ### 页脚社交账号
 
-在 _studio/content/social.json 中填入各平台公开主页的 HTTPS 链接。留空时图标置灰且不可点击。重新生成后检查六语言页面。图标来自 [Simple Icons v13](https://github.com/simple-icons/simple-icons/tree/13.0.0)，保存在 img/social 中，无需外部 CDN。合作、招聘、测试说明由 _studio/content/studio.json 维护。
+在 _studio/content/social.json 中填入各平台公开主页的 HTTPS 链接。留空时图标置灰且不可点击。重新生成后检查六语言页面。页脚使用四组带文字的社交入口，手机端每行两组。分类和显示名称在 _studio/studio.py 维护。小黑盒、抖音、TapTap 使用各自官网图标，其余图标来自 [Simple Icons v13](https://github.com/simple-icons/simple-icons/tree/13.0.0)，保存在 img/social 中，无需外部 CDN。合作、招聘、测试说明由 _studio/content/studio.json 维护。

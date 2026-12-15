@@ -14,7 +14,7 @@ def build(data,lang,languages,ui,file,links,entries,labels,accounts):
     options = "".join(f'<a lang="{k}" hreflang="{k}" href="{file("index",k)}" aria-current="{str(k==lang).lower()}">{e(v[0])}</a>' for k,v in languages.items())
     blog = file("blog",lang)
     footer = studio.build(labels,t,home,e(ui[lang][0]),file("shanhai",lang),blog,
-                          file("post-playtest-feedback",lang),back,logo,arrow,accounts)
+                          file("post-playtest-feedback",lang),back,logo,arrow,accounts,lang)
     slides,cards,dots = [],[],[]
     for i,g in enumerate(data["games"]):
         num = f"{i+1:02}"

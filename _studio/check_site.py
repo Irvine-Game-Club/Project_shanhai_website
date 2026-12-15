@@ -42,8 +42,12 @@ for current in pages:
         bottom = html.split('<div class="sitemap">')[1].split('</div>')[0]
         assert re.sub(r' aria-current="location"', '',top)==bottom.strip()
         assert html.count('src="img/social/') == len(accounts)
+        social = html.split('<div class="social">',1)[1].split('</div>',1)[0]
+        assert social.count("<section>")==4 and social.count("<li>")==len(accounts)
+        assert social.count('aria-disabled="true"')==sum(not v for v in accounts.values())
+        assert len(re.findall(r'<img src="img/social/[^>]+>[^<]+',social))==len(accounts)
         for network in accounts:
-            assert f'src="img/social/{network.lower()}.svg"' in html
+            assert f'src="img/social/{network.lower()}.' in html
         assert html.split('class="wrap gateways">',1)[1].split('</section>',1)[0].count("<small>")==2
         assert html.count("<dialog ") == 2 and html.count('data-panel=') == 2
         assert html.count('mailto:pawfunstudios@gmail.com')==4

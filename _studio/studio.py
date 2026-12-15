@@ -14,22 +14,49 @@ def starfield():
 <g fill="url(#glow)"><circle cx="64" cy="30" r="9"/><circle cx="458" cy="200" r="12"/><circle cx="720" cy="312" r="10"/></g></svg>"""
 
 
-def social_row(accounts):
-    icons = []
-    for name, url in accounts.items():
-        label = "小红书 · Xiaohongshu" if name == "Xiaohongshu" else name
-        icon = f'<img src="img/social/{e(name.lower())}.svg" alt="{e(label)}" title="{e(label)}" width="22" height="22">'
-        if url:
-            parsed = urlsplit(url)
-            if parsed.scheme != "https" or not parsed.hostname or parsed.username:
-                raise ValueError("Expected a public HTTPS URL for "+name)
-            icons.append(f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{icon}</a>')
-        else:
-            icons.append(f'<span aria-disabled="true">{icon}</span>')
-    return '<div class="social">'+"".join(icons)+'</div>'
+SOCIAL_GROUPS = (
+    ("YouTube", "Bilibili", "TikTok", "Douyin"),
+    ("Discord", "Reddit", "HeyBox", "TapTap"),
+    ("X", "Instagram", "Xiaohongshu", "Facebook"),
+    ("Pinterest", "LinkedIn"),
+)
+GROUP_LABELS = {
+    "en": ("Videos", "Player communities", "Social updates", "Ideas & business"),
+    "zh-Hans": ("视频", "玩家社区", "社交动态", "灵感与商务"),
+    "zh-Hant": ("影片", "玩家社群", "社群動態", "靈感與商務"),
+    "ja": ("動画", "プレイヤー交流", "ソーシャル", "アイデア・ビジネス"),
+    "ko": ("동영상", "플레이어 커뮤니티", "소셜 소식", "영감과 비즈니스"),
+    "es": ("Vídeos", "Comunidades", "Redes sociales", "Ideas y negocios"),
+}
 
 
-def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow,accounts):
+def social_links(accounts, lang):
+    labels = {"X": "X (Twitter)"}
+    if lang.startswith("zh"):
+        labels.update(Bilibili="B站 · Bilibili",
+                      HeyBox="小黑盒", Douyin="抖音",
+                      Xiaohongshu="小红书" if lang=="zh-Hans" else "小紅書")
+    groups = []
+    for title, platforms in zip(GROUP_LABELS[lang], SOCIAL_GROUPS, strict=True):
+        items = []
+        for name in platforms:
+            url = accounts[name]
+            ext = {"TapTap":"png","HeyBox":"png","Douyin":"ico"}.get(name,"svg")
+            label = e(labels.get(name,name))
+            line = f'<img src="img/social/{name.lower()}.{ext}" alt="" width="20" height="20">{label}'
+            if url:
+                parsed = urlsplit(url)
+                if parsed.scheme != "https" or not parsed.hostname or parsed.username:
+                    raise ValueError("Expected a public HTTPS URL for "+name)
+                item = f'<a href="{e(url)}" target="_blank" rel="noopener noreferrer">{line}</a>'
+            else:
+                item = f'<span aria-disabled="true">{line}</span>'
+            items.append(f'<li>{item}</li>')
+        groups.append(f'<section><h2>{e(title)}</h2><ul>{"".join(items)}</ul></section>')
+    return '<div class="social">'+"".join(groups)+'</div>'
+
+
+def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow,accounts,lang):
     (about,partnerships,help_title,privacy,intro,first,invite,q1,a1,q2,a2,privacy_text,
      games,guide_text,close,studio,support,business,careers,job_text,biz_text,slogan,pitch) = map(e,labels)
     def panel(key,title,content):
@@ -59,6 +86,6 @@ def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow,accounts):
     <footer><div class="wrap foot">
     <div class="sitemap">
     <a href="#home">{home}</a><a href="#games">{e(nav[1])}</a><a href="{blog}">{e(nav[2])}</a><a href="#studio">{studio}</a>
-    </div>{social_row(accounts)}{logo}<a class="mail" href="mailto:{contact}">{contact}</a>
+    </div>{social_links(accounts,lang)}{logo}<a class="mail" href="mailto:{contact}">{contact}</a>
     <small>© PawFun Studios</small><a class="up" href="#home" aria-label="{back}">{arrow}</a>
     </div></footer>{''.join(panels)}"""
