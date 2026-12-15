@@ -17,7 +17,8 @@ def starfield():
 def social_row(accounts):
     icons = []
     for name, url in accounts.items():
-        icon = f'<img src="img/social/{e(name.lower())}.svg" alt="{e(name)}" width="22" height="22">'
+        label = "小红书 · Xiaohongshu" if name == "Xiaohongshu" else name
+        icon = f'<img src="img/social/{e(name.lower())}.svg" alt="{e(label)}" title="{e(label)}" width="22" height="22">'
         if url:
             parsed = urlsplit(url)
             if parsed.scheme != "https" or not parsed.hostname or parsed.username:

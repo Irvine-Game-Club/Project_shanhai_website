@@ -202,6 +202,6 @@ dialog summary:hover{color:#006658}
 dialog details[open] summary:after{transform:rotate(225deg)}
 @media(max-width:460px){
  .social{width:100%;gap:0;margin-top:10px}
- .social img{width:20px;height:20px}
+ .social img{width:clamp(17px,5vw,20px);height:auto}
  .sitemap{column-gap:12px}
 }

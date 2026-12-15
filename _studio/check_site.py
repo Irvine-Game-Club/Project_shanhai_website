@@ -41,7 +41,9 @@ for current in pages:
         top = html.split('<nav id="primary">')[1].split('</nav>')[0]
         bottom = html.split('<div class="sitemap">')[1].split('</div>')[0]
         assert re.sub(r' aria-current="location"', '',top)==bottom.strip()
-        assert html.count('src="img/social/') == 7
+        assert html.count('src="img/social/') == len(accounts)
+        for network in accounts:
+            assert f'src="img/social/{network.lower()}.svg"' in html
         assert html.split('class="wrap gateways">',1)[1].split('</section>',1)[0].count("<small>")==2
         assert html.count("<dialog ") == 2 and html.count('data-panel=') == 2
         assert html.count('mailto:pawfunstudios@gmail.com')==4
