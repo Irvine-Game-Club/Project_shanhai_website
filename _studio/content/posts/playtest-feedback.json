@@ -1,0 +1,68 @@
+{
+  "en": [
+    "What makes a good playtest report?",
+    [
+      "One scene, three details",
+      "A useful report starts with what you wanted to do. Tell us where you were, what you tried and what happened instead. A short clip can show the moment a jump fell short or a menu stopped responding."
+    ],
+    [
+      "An example from a fictional build",
+      "“At the lighthouse, I opened the map while climbing. After I closed it, I could move sideways but could no longer climb.” Add the build number, platform and controller type. Hide account names and private messages before sharing a clip."
+    ]
+  ],
+  "zh-Hans": [
+    "怎样写一条有用的试玩反馈？",
+    [
+      "一个场景，三个细节",
+      "先说你想做什么，再告诉我们当时在哪里、尝试了什么、实际发生了什么。跳跃差了一点，或是菜单突然失灵，一段短视频就能让我们看到问题发生的瞬间。"
+    ],
+    [
+      "一个虚构的试玩例子",
+      "“在灯塔旁爬梯子时打开地图，关掉之后只能左右移动，不能继续往上爬。” 再附上版本号、平台和手柄型号。分享录像前记得遮住账号名和私人消息。"
+    ]
+  ],
+  "zh-Hant": [
+    "怎麼寫出有用的試玩回饋？",
+    [
+      "一個場景，三個細節",
+      "先說你想做什麼，再告訴我們當時在哪裡、試了什麼、實際發生了什麼。跳躍差了一點，或是選單突然失靈，一段短片就能讓我們看見問題發生的瞬間。"
+    ],
+    [
+      "一個虛構的試玩例子",
+      "「在燈塔旁爬梯子時打開地圖，關掉後只能左右移動，無法繼續往上爬。」再附上版本號、平台和控制器型號。分享錄影前請遮住帳號名稱和私人訊息。"
+    ]
+  ],
+  "ja": [
+    "役立つプレイテストの感想を書くには？",
+    [
+      "一つの場面と三つの手がかり",
+      "何をしようとしていたかを教えてください。どこで、何を試し、実際に何が起きましたか？ジャンプが届かなかった瞬間やメニューが反応しなくなった様子は、短い動画でも伝わります。"
+    ],
+    [
+      "架空のテスト版での例",
+      "「灯台のそばではしごを登りながら地図を開きました。閉じると左右には動けますが、上に登れなくなりました」。バージョン、機種、コントローラーの種類も添えてください。動画を共有する前にアカウント名や個人的なメッセージは隠しましょう。"
+    ]
+  ],
+  "ko": [
+    "도움이 되는 테스트 후기는 어떻게 쓸까요?",
+    [
+      "한 장면과 세 가지 단서",
+      "무엇을 하려고 했는지부터 알려 주세요. 어디에서 어떤 시도를 했고 실제로 어떤 일이 일어났나요? 점프 거리가 부족하거나 메뉴가 멈춘 순간은 짧은 영상으로도 충분히 전달할 수 있습니다."
+    ],
+    [
+      "가상의 테스트 버전 예시",
+      "“등대 옆 사다리를 오르며 지도를 열었어요. 닫은 뒤에는 좌우로 움직일 수 있지만 위로 올라갈 수 없었어요.” 버전 번호, 플랫폼, 컨트롤러 종류도 적어 주세요. 영상을 공유하기 전에는 계정 이름과 개인 메시지를 가려 주세요."
+    ]
+  ],
+  "es": [
+    "¿Cómo escribir un informe de prueba útil?",
+    [
+      "Una escena y tres pistas",
+      "Cuéntanos qué querías hacer. ¿Dónde estabas, qué intentaste y qué ocurrió? Un vídeo breve puede mostrar el instante en que un salto se queda corto o un menú deja de responder."
+    ],
+    [
+      "Ejemplo de una versión ficticia",
+      "«Abrí el mapa mientras subía por la escalera junto al faro. Al cerrarlo podía moverme a los lados, pero no seguir subiendo». Añade la versión, la plataforma y el tipo de mando. Oculta tu nombre de usuario y los mensajes privados antes de compartir el vídeo."
+    ]
+  ]
+}

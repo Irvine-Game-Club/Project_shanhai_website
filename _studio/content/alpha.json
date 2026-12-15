@@ -1,0 +1,80 @@
+{
+  "en": [
+    "Get Alpha Access",
+    "Leave your email for Alpha news.",
+    "Email address",
+    "Pre-register for Alpha",
+    "We’ll only use your email for Alpha updates.",
+    "Request sent",
+    "Check your inbox for future Alpha news.",
+    "Close",
+    "Submitting…",
+    "Could not send. Please try again.",
+    "Local preview. No email was sent."
+  ],
+  "zh-Hans": [
+    "申请 Alpha 测试",
+    "留下邮箱，获取测试消息。",
+    "邮箱地址",
+    "预约 Alpha 测试",
+    "邮箱仅用于发送 Alpha 测试消息。",
+    "已发送申请",
+    "请留意邮箱中的后续测试通知。",
+    "关闭",
+    "正在提交…",
+    "发送失败，请重试。",
+    "本地预览，未提交邮箱。"
+  ],
+  "zh-Hant": [
+    "申請 Alpha 測試",
+    "留下電子郵件，取得測試消息。",
+    "電子郵件地址",
+    "預約 Alpha 測試",
+    "電子郵件僅用於傳送 Alpha 測試消息。",
+    "已送出申請",
+    "請留意信箱中的後續測試通知。",
+    "關閉",
+    "傳送中…",
+    "傳送失敗，請再試一次。",
+    "本機預覽，未送出電子郵件。"
+  ],
+  "ja": [
+    "アルファテストに応募",
+    "テスト情報をメールでお届けします。",
+    "メールアドレス",
+    "事前登録する",
+    "メールアドレスはアルファテストのご案内にのみ使用します。",
+    "送信しました",
+    "今後のテスト案内をメールでご確認ください。",
+    "閉じる",
+    "送信中…",
+    "送信できませんでした。もう一度お試しください。",
+    "ローカルプレビューのため、送信していません。"
+  ],
+  "ko": [
+    "알파 테스트 신청",
+    "테스트 소식을 받을 이메일을 입력해 주세요.",
+    "이메일 주소",
+    "사전 등록",
+    "이메일은 알파 테스트 안내에만 사용됩니다.",
+    "신청 전송 완료",
+    "이후 테스트 소식은 이메일을 확인해 주세요.",
+    "닫기",
+    "전송 중…",
+    "전송하지 못했습니다. 다시 시도해 주세요.",
+    "로컬 미리보기에서는 전송되지 않습니다."
+  ],
+  "es": [
+    "Solicitar acceso alfa",
+    "Déjanos tu correo para recibir noticias de la alfa.",
+    "Correo electrónico",
+    "Inscribirme en la alfa",
+    "Solo usaremos tu correo para las novedades de la alfa.",
+    "Solicitud enviada",
+    "Revisa tu correo para recibir futuras noticias de la alfa.",
+    "Cerrar",
+    "Enviando…",
+    "No se pudo enviar. Inténtalo de nuevo.",
+    "Vista previa local. No se envió el correo."
+  ]
+}

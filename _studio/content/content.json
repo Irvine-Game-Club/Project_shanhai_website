@@ -1,0 +1,34 @@
+{
+  "translations": {
+    "en": [
+      "English",
+      "Games",
+      "Studio blog"
+    ],
+    "zh-Hans": [
+      "简体中文",
+      "游戏",
+      "工作室日志"
+    ],
+    "zh-Hant": [
+      "繁體中文",
+      "遊戲",
+      "工作室日誌"
+    ],
+    "ja": [
+      "日本語",
+      "ゲーム",
+      "開発ブログ"
+    ],
+    "ko": [
+      "한국어",
+      "게임",
+      "개발 블로그"
+    ],
+    "es": [
+      "Español",
+      "Juegos",
+      "Blog del estudio"
+    ]
+  }
+}

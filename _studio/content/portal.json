@@ -1,0 +1,70 @@
+{
+  "games": [
+    {
+      "id": "shanhai",
+      "name": "Mountain & Sea Agency",
+      "zh-Hans": "山海事务管理局",
+      "zh-Hant": "山海事務管理局",
+      "art": "img/computer_bg.png",
+      "character": "img/npc_cat_idle.gif",
+      "logo": "img/title.png",
+      "page": "shanhai"
+    },
+    {
+      "id": "02"
+    },
+    {
+      "id": "03"
+    }
+  ],
+  "labels": {
+    "en": [
+      "Home",
+      "Official site",
+      "Coming Soon",
+      "More news",
+      "Next",
+      "Previous"
+    ],
+    "zh-Hans": [
+      "首页",
+      "进入游戏官网",
+      "敬请期待",
+      "更多动态",
+      "下一款",
+      "上一款"
+    ],
+    "zh-Hant": [
+      "首頁",
+      "進入遊戲官網",
+      "敬請期待",
+      "更多消息",
+      "下一款",
+      "上一款"
+    ],
+    "ja": [
+      "ホーム",
+      "公式サイト",
+      "近日公開",
+      "もっと見る",
+      "次へ",
+      "前へ"
+    ],
+    "ko": [
+      "홈",
+      "공식 사이트",
+      "공개 예정",
+      "더 보기",
+      "다음",
+      "이전"
+    ],
+    "es": [
+      "Inicio",
+      "Sitio oficial",
+      "Próximamente",
+      "Más noticias",
+      "Siguiente",
+      "Anterior"
+    ]
+  }
+}

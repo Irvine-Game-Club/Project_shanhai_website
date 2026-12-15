@@ -1,2 +1,21 @@
 # Project_shanhai_website
 shanhai website for game information
+
+## PawFun Studios 发行门户
+
+现有域名为 https://pawfunstudios.com/ 。根页面使用英文。简中、繁中、日文、韩文和西语后缀分别为 -zh-Hans、-zh-Hant、-ja、-ko、-es。首页 index → 独立游戏页 shanhai → #alpha 申请框。blog 和 post-* 是日志列表和文章。旧版首页源码在 _studio/templates/shanhai.html，原始图像在 img/。
+
+### 以后如何改
+
+1. 在本仓库新建分支。调整 _studio/content/portal.json 中的 games 数组，顺序即轮播和目录顺序。只含 id 的条目显示 Coming Soon。公布新作时参照首款补 name、可选语言名、art、character、logo 和 page。page 是独立详情页文件名去掉扩展名和语言后缀。需一并添加各语言详情页和 #alpha 入口，或为新作调整 _studio/portal.py 的按钮。
+2. 修改 _studio/content/alpha.json 管理表单文字，content.json 管理导航。新增文章时复制 _studio/content/posts/playtest-feedback.json，文件名只用小写英文字母、数字和短横线。每种语言按标题和若干组小标题、正文填写。列表按文件名倒序，建议新文章带 YYYY-MM-DD- 前缀。只放准备公开的文章。删文或改文件名后还要移除对应生成的旧页面。
+3. 本机双击 _preview.cmd，或使用 Python 3.11+ 在仓库根目录执行下方命令。只依赖标准库。网页可以直接双击打开。构建会覆盖同名产物，编辑模板和数据后重新生成，并将源码与产物一起提交。
+4. 本地和非正式域名的表单不会发送邮箱。正式域名 HTTPS 仍使用原 Google Forms 地址。no-cors 不能验证表单最终入库，发布前请用测试邮箱人工核对并检查隐私说明。语言版本共用中英双语原版游戏 Logo。
+5. 提交后再按发布计划推送分支、审核差异、合并。CNAME 保持原样。静态页面已生成，线上不需要 Python。仓库为公开仓库，禁止放任何密钥、未公开企划或玩家名单。
+
+~~~sh
+python _studio/build_site.py
+python _studio/check_site.py
+git status --short
+git diff --check
+~~~
