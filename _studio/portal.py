@@ -1,5 +1,6 @@
 from html import escape as e
 
+wordmark = '<img src="img/pawfun-white.png" width="952" height="193" alt="PawFun Studios">'
 paw = """<svg viewBox="0 0 56 52" aria-hidden="true" fill="currentColor">
 <ellipse cx="8" cy="21" rx="6" ry="8" transform="rotate(-28 8 21)"/>
 <ellipse cx="20" cy="10" rx="6.4" ry="8.6" transform="rotate(-11 20 10)"/>
@@ -11,7 +12,7 @@ paw = """<svg viewBox="0 0 56 52" aria-hidden="true" fill="currentColor">
 def build(data,lang,languages,ui,file,links,entries):
     t = languages[lang]
     home,visit,soon,more,nxt,prev = map(e,data["labels"][lang])
-    logo = f'<a class="brand" href="#home">{paw}<b>PawFun<small>STUDIOS</small></b></a>'
+    logo = f'<a class="brand" href="#home">{wordmark}</a>'
     options = "".join(f'<a lang="{k}" href="{file("index",k)}">{e(v[0])}</a>' for k,v in languages.items())
     blog = file("blog",lang)
     slides,cards,dots = [],[],[]

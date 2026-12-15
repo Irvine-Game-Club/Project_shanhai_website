@@ -26,6 +26,7 @@ assert len(pages)>=24
 for current in pages:
     html = current.read_text("utf8")
     Parser().feed(html)
+    assert html.count('src="img/pawfun-white.png"') == (2 if current.name.startswith("index") else 1)
     assert html.count('rel="alternate"')==6
     if current.name.startswith("index"):
         assert html.count('class="card"')==len(games) and html.count('class="dot"')==len(games)

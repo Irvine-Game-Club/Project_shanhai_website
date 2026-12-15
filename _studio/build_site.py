@@ -40,7 +40,7 @@ def links(page):
 def nav(page,lang):
     options = "".join(f'<a hreflang="{k}" lang="{k}" href="{file(page,k)}">{esc(t[0])}</a>' for k,t in languages.items())
     label = languages[lang]
-    return (f'<nav class="pf"><a href="{file("index",lang)}">PawFun</a>'
+    return (f'<nav class="pf"><a href="{file("index",lang)}">{portal.wordmark}</a>'
             f'<a href="{file("blog",lang)}">{esc(label[2])}</a>'
             f'<details><summary>{esc(label[0])}</summary><div>{options}</div></details></nav>')
 
