@@ -15,8 +15,8 @@ def starfield():
 
 
 def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow):
-    (about,join,help_title,privacy,intro,first,invite,q1,a1,q2,a2,privacy_text,
-     games,guide_text,close,studio,support,business,careers,job_text,biz_text) = map(e,labels)
+    (about,partnerships,help_title,privacy,intro,first,invite,q1,a1,q2,a2,privacy_text,
+     games,guide_text,close,studio,support,business,careers,job_text,biz_text,slogan,pitch) = map(e,labels)
     def action(target,label):
         return f'<button type="button" data-panel="{target}">{label}</button>'
     def panel(key,title,content):
@@ -27,15 +27,15 @@ def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow):
         return f'<a class="contact" href="mailto:{contact}?subject={quote("PawFun Studios - "+subject)}">{contact}{arrow}</a>'
     panels = [
         panel("about",about,f'<p>{intro}</p><a class="contact" href="{game}">{first}{arrow}</a>'),
-        panel("careers",join,f'<p>{job_text}</p>'+mail("Careers")),
-        panel("business",business,f'<p>{biz_text}</p>'+mail("Business inquiry")),
+        panel("careers",careers,f'<p>{job_text}</p>'+mail("Careers")),
+        panel("business",partnerships,f'<p>{biz_text}</p>'+mail("Game demo or partnership")),
         panel("help",help_title,f'<h3>{q1}</h3><p>{a1}</p><a class="contact" href="{game}#alpha">{alpha}{arrow}</a><h3>{q2}</h3><p>{a2}</p><a class="contact" href="{guide}">{guide_text}{arrow}</a>'),
         panel("email-info",privacy,f'<p>{privacy_text}</p>'+mail("Alpha - Email preferences"))
     ]
     return f"""<section class="cosmos" id="studio" aria-label="{studio}">
     <div class="wrap gateways">
-      <button class="gate about" data-panel="about"><span>{about}</span><i aria-hidden="true"></i><b>{arrow}</b></button>
-      <button class="gate join" data-panel="careers"><span>{join}</span>
+      <button class="gate about" data-panel="about"><span>{about}</span><small>{slogan}</small><i aria-hidden="true"></i><b>{arrow}</b></button>
+      <button class="gate partnerships" data-panel="business"><span>{partnerships}</span><small>{pitch}</small>
       <svg class="constellation" aria-hidden="true" viewBox="0 0 480 280" fill="none">
       <path d="M20 250 115 190 162 65 250 115 318 38 390 100 461 69M115 190 250 115 310 194 390 100M162 65 318 38" stroke="#8cd4ff" opacity=".48"/>
       <g fill="#e2f7ff"><circle cx="20" cy="250" r="3"/><circle cx="115" cy="190" r="4"/><circle cx="162" cy="65" r="3"/><circle cx="250" cy="115" r="5"/><circle cx="318" cy="38" r="4"/><circle cx="390" cy="100" r="3"/><circle cx="461" cy="69" r="3"/><circle cx="310" cy="194" r="4"/></g></svg>

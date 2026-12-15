@@ -35,6 +35,9 @@ for current in pages:
     assert html.count('rel="alternate"')==6
     if current.name.startswith("index"):
         assert html.count('class="card"')==len(games) and html.count('class="dot"')==len(games)
+        assert 'class="gate partnerships" data-panel="business"' in html
+        assert 'data-panel="careers"' in html and 'class="gate join"' not in html
+        assert html.split('class="wrap gateways">',1)[1].split('</section>',1)[0].count("<small>")==2
         assert html.count("<dialog ") == 5 and html.count('data-panel=') == 7
         assert html.count('mailto:pawfunstudios@gmail.com')==4
         assert 'aria-controls="primary"' in html and 'id="primary"' in html

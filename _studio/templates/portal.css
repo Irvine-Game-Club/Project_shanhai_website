@@ -130,7 +130,7 @@ a.card:hover,.row a:hover,.entry:hover{color:#00735f}
 /* Studio and player resources */
 .cosmos{background:url(pawfun-stars.svg),radial-gradient(ellipse at 65% 140%,#0b4158,transparent 62%),linear-gradient(115deg,#090f28,#081923)}
 .gateways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-block:clamp(48px,6vw,110px)}
-.gate{position:relative;isolation:isolate;overflow:hidden;display:flex;text-align:left;aspect-ratio:2.19;min-height:205px;padding:clamp(24px,3vw,52px);border-radius:18px;color:#152437}
+.gate{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:clamp(225px,20vw,334px);padding:clamp(24px,3vw,52px);border-radius:18px;color:#152437}
 .gate span{font-size:clamp(28px,2.9vw,48px);font-weight:570;line-height:1.2;letter-spacing:-.032em}
 .gate span:after{display:block;content:"";width:26px;height:5px;background:#6096fb;margin-top:20px;border-radius:0 4px 0 0}
 .gate b{position:absolute;bottom:10%;right:5%;display:grid;place-items:center;width:clamp(54px,5vw,84px);aspect-ratio:1;border-radius:50%;color:white;background:linear-gradient(115deg,#77b5ff,#485de7);transition:transform .25s ease}
@@ -141,9 +141,9 @@ a.card:hover,.row a:hover,.entry:hover{color:#00735f}
 .about i,.about:before,.about:after{position:absolute;content:"";width:68%;aspect-ratio:1;top:50%;left:63%;transform:translate(-50%,-50%) rotate(-30deg);border-radius:48% 52% 42% 58%;z-index:-1;background:conic-gradient(from 150deg,#e7aafb,#9499fb,#70b2ff,#b2fff7,#f3c2ec,#e7aafb);mask:radial-gradient(closest-side,transparent 81%,black 82%);opacity:.85}
 .about:before{width:74%;transform:translate(-50%,-50%) rotate(32deg);opacity:.44}
 .about:after{width:61%;border-radius:50%;mask:radial-gradient(closest-side,transparent 96%,black 97%)}
-.join{background:linear-gradient(115deg,#17253dfc,#12364ab8);color:white;border:1px solid #b0dcff26}
-.constellation{position:absolute;width:80%;right:-6%;bottom:-12%;z-index:-1;filter:drop-shadow(0 0 6px #8cbfff)}
-.join span:after{background:#81eddc}
+.partnerships{background:linear-gradient(115deg,#17253dfc,#12364ab8);color:white;border:1px solid #b0dcff26}
+.constellation{position:absolute;width:80%;right:-6%;bottom:-12%;z-index:-1;opacity:.52;filter:drop-shadow(0 0 6px #8cbfff)}
+.partnerships span:after{background:#81eddc}
 footer{background:#050a12}
 .foot{display:flex;align-items:center;flex-direction:column;position:relative;padding:54px 0 max(38px,env(safe-area-inset-bottom));color:#b9c5d4;font-size:14px}
 .sitemap,.sitemap>div{display:flex;align-items:center;justify-content:center;gap:0 24px;flex-wrap:wrap}
@@ -164,12 +164,12 @@ dialog p{line-height:1.8;color:#405267}
 .contact{display:inline-flex;min-height:44px;align-items:center;gap:8px;color:#006658;font-weight:700;overflow-wrap:anywhere}
 .contact svg{flex-shrink:0}
 @media(max-width:900px){
- .gateways{gap:16px}.gate{min-height:178px}.sitemap{flex-direction:column}
+ .gateways{gap:16px}.gate{min-height:220px}.sitemap{flex-direction:column}
  nav{gap:18px;font-size:14px}
 }
 @media(max-width:740px){
  .gateways{grid-template-columns:1fr;padding-block:36px}
- .gate{width:100%;aspect-ratio:2.14;min-height:148px;border-radius:14px}
+ .gate{width:100%;min-height:clamp(184px,49vw,250px);border-radius:14px}
  .gate span{font-size:clamp(25px,6.5vw,34px)}
  .gate span:after{margin-top:12px;height:4px}
  .gate b{width:48px}
@@ -181,3 +181,12 @@ dialog p{line-height:1.8;color:#405267}
  .contact{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.gate b{transition:none}}
+
+.gate small{display:block;max-width:calc(100% - clamp(50px,5vw,84px));font-size:clamp(15px,1.25vw,20px);font-weight:500;line-height:1.55;margin-top:clamp(14px,1.5vw,24px);text-wrap:pretty}
+.about small{color:#24344f}
+.partnerships small{color:#e5f3ff;text-shadow:0 1px 5px #10233a}
+.gate.about,.gate.partnerships{justify-content:flex-start}
+@media(max-width:740px){
+ .gate small{font-size:clamp(14px,3.75vw,17px);margin-top:14px;max-width:calc(100% - 48px)}
+ .gate span{font-size:clamp(23px,6vw,32px)}
+}
