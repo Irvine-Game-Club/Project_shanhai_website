@@ -18,15 +18,15 @@ SOCIAL_GROUPS = (
     ("YouTube", "Bilibili", "TikTok", "Douyin"),
     ("Discord", "Reddit", "HeyBox", "TapTap"),
     ("X", "Instagram", "Xiaohongshu", "Facebook"),
-    ("Pinterest", "LinkedIn"),
+    ("LinkedIn",),
 )
 GROUP_LABELS = {
-    "en": ("Videos", "Player communities", "Social updates", "Ideas & business"),
-    "zh-Hans": ("视频", "玩家社区", "社交动态", "灵感与商务"),
-    "zh-Hant": ("影片", "玩家社群", "社群動態", "靈感與商務"),
-    "ja": ("動画", "プレイヤー交流", "ソーシャル", "アイデア・ビジネス"),
-    "ko": ("동영상", "플레이어 커뮤니티", "소셜 소식", "영감과 비즈니스"),
-    "es": ("Vídeos", "Comunidades", "Redes sociales", "Ideas y negocios"),
+    "en": ("Videos", "Player communities", "Social updates", "Business"),
+    "zh-Hans": ("视频", "玩家社区", "社交动态", "商务合作"),
+    "zh-Hant": ("影片", "玩家社群", "社群動態", "商務合作"),
+    "ja": ("動画", "プレイヤー交流", "ソーシャル", "ビジネス"),
+    "ko": ("동영상", "플레이어 커뮤니티", "소셜 소식", "비즈니스"),
+    "es": ("Vídeos", "Comunidades", "Redes sociales", "Negocios"),
 }
 
 
