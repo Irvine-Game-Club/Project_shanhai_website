@@ -1,4 +1,5 @@
 from pathlib import Path
+from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
 import re, json
@@ -46,8 +47,11 @@ for current in pages:
         assert social.count("<section>")==4 and social.count("<li>")==len(accounts)
         assert social.count('aria-disabled="true"')==sum(not v for v in accounts.values())
         assert len(re.findall(r'<img src="img/social/[^>]+>[^<]+',social))==len(accounts)
-        for network in accounts:
-            assert f'src="img/social/{network.lower()}.' in html
+        for network, url in accounts.items():
+            prefix = (f'<a href="{escape(url)}" target="_blank" rel="noopener noreferrer">'
+                      if url else '<span aria-disabled="true">')
+            icon = f'<img src="img/social/{network.lower()}.'
+            assert social.count(prefix + icon) == 1, (current.name, network)
         assert html.split('class="wrap gateways">',1)[1].split('</section>',1)[0].count("<small>")==2
         assert html.count("<dialog ") == 2 and html.count('data-panel=') == 2
         assert html.count('mailto:pawfunstudios@gmail.com')==4
