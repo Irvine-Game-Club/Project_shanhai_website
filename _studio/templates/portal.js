@@ -20,7 +20,7 @@ function syncLinks() {
   nav.children[0].setAttribute('aria-current',inGames || atStudio ? 'false':'location');
   nav.children[1].setAttribute('aria-current',inGames && !atStudio ? 'location':'false');
   for (const link of langLinks) {
-    link.hash = atStudio ? 'studio' : inGames ? 'games' : active ? 'slide-'+(active+1) : '';
+    link.hash = atStudio ? 'studio' : inGames ? 'games' : active ? 'slide-'+active : '';
   }
 }
 function select(index) {
@@ -29,7 +29,6 @@ function select(index) {
     el.hidden = i !== active;
     dots[i].setAttribute('aria-pressed',String(i === active));
   });
-  document.querySelector('.counter').textContent = String(active+1).padStart(2,'0');
   syncLinks();
 }
 dots.forEach((el,i) => el.onclick = () => select(i));
@@ -82,7 +81,14 @@ hero.addEventListener('touchend', e => {
 window.addEventListener('scroll',syncLinks,{passive:true});
 window.addEventListener('resize',syncLinks);
 const initial = location.hash.match(/^#slide-(\d+)$/);
-select(initial ? Number(initial[1])-1 : 0);
+select(initial ? Number(initial[1]) : 0);
+function toCover() {
+  if (active) select(0);
+}
+document.querySelectorAll('a[href="#home"]').forEach(a=>a.addEventListener('click',toCover));
+window.addEventListener('hashchange',()=>{
+  if (location.hash==='#home' || !location.hash) toCover();
+});
 for (const trigger of document.querySelectorAll('[data-panel]')) {
   const panel = document.getElementById(trigger.dataset.panel);
   trigger.setAttribute('aria-haspopup','dialog');

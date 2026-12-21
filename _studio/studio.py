@@ -56,7 +56,7 @@ def social_links(accounts, lang):
     return '<div class="social">'+"".join(groups)+'</div>'
 
 
-def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow,accounts,lang):
+def build(labels,nav,home,alpha,game,blog,back,logo,arrow,accounts,lang):
     (about,partnerships,help_title,privacy,intro,first,invite,q1,a1,q2,a2,privacy_text,
      games,guide_text,close,studio,support,business,careers,job_text,biz_text,slogan,pitch) = map(e,labels)
     def panel(key,title,content):
@@ -69,7 +69,7 @@ def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow,accounts,lang):
                   f'<a class="contact" href="#games" onclick="this.closest(\'dialog\').close()">{games}{arrow}</a>')
     playtest = f"""<details><summary>{help_title}</summary><h3>{q1}</h3><p>{a1}</p>
         <a class="contact" href="{game}#alpha">{alpha}{arrow}</a>
-        <h3>{q2}</h3><p>{a2}</p><a class="contact" href="{guide}">{guide_text}{arrow}</a></details>
+        <h3>{q2}</h3><p>{a2}</p></details>
         <details><summary>{privacy}</summary><p>{privacy_text}</p>{mail("Alpha - Email preferences")}</details>""" if game else ""
     panels = [
         panel("about",about,f"""<p>{intro}</p>{first_link}

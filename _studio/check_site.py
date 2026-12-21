@@ -47,7 +47,9 @@ for current in pages:
     assert html.count('src="img/pawfun-white.png"') == (2 if current.name.startswith("index") else 1)
     assert html.count('rel="alternate"')==6
     if current.name.startswith("index"):
-        assert html.count('class="card"')==len(games) and html.count('class="dot"')==len(games)
+        assert html.count('class="card"')==len(games) and html.count('class="dot"')==len(games)+1
+        assert html.count('class="slide opener"')==1 and html.count('src="img/pawfun-cat-still.png"')==1
+        assert html.count('aria-pressed="true"') == 1 and 'class="intro"' in html
         assert 'class="gate partnerships" data-panel="business"' in html
         assert 'class="gate join"' not in html
         top = html.split('<nav id="primary">')[1].split('</nav>')[0]
@@ -83,4 +85,6 @@ for current in pages:
         assert 'location.hash==="#alpha"' in html
     for path in re.findall(r"url\(['\"]?(img/[^)'\"]+)",html):
         assert (site/path).is_file()
+    assert 'post-playtest-feedback' not in html
+assert not list(site.glob("post-playtest-feedback*.html"))
 print("Site OK:",len(pages))
