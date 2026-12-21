@@ -48,12 +48,13 @@ def nav(page,lang):
 
 
 def page_html(page,lang,title,content):
+    footer = "PawFun Studios" if page.startswith("post-studio-") else "PawFun Studios · 山海事务管理局 / Mountain &amp; Sea Agency"
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | PawFun Studios</title>{links(page)}
 <link rel="stylesheet" href="pawfun.css"></head><body>{nav(page,lang)}
 <header class="cover"><h1>{esc(title)}</h1></header><main>{content}</main>
-<footer>PawFun Studios · 山海事务管理局 / Mountain &amp; Sea Agency</footer></body></html>"""
+<footer>{footer}</footer></body></html>"""
 
 
 pages = {}
@@ -79,9 +80,20 @@ for lang,t in languages.items():
             raise ValueError("Invalid post slug")
         title,*body = post[lang]
         page = "post-"+slug
+        if slug.startswith("studio-"):
+            series = "PawFun Studios"
+            email = studio.contact
+            # The offline copy contains the address in plain text. Make it the
+            # article's action without printing the same address twice.
+            heading, text = body[-1]
+            body[-1] = (heading, text.removesuffix("\n\n" + email))
+            cta = f'<a class="button" href="mailto:{esc(email)}">{esc(email)} →</a>'
+        else:
+            series = "Mountain &amp; Sea Agency"
+            cta = f'<a class="button" href="{file("shanhai",lang)}#alpha">{esc(labels[0])} →</a>'
         entry = "".join(f'<h2>{esc(h)}</h2><p>{esc(p)}</p>' for h,p in body)
-        entries.append(f'<a class="entry" href="{file(page,lang)}"><small>Mountain &amp; Sea Agency</small><h2>{esc(title)} ↗</h2>{esc(body[0][1][:110])}…</a>')
-        cta = f'<a class="button" href="{file("shanhai",lang)}#alpha">{esc(labels[0])} →</a>'
+        summary = body[0][1][:110] + ("…" if len(body[0][1]) > 110 else "")
+        entries.append(f'<a class="entry" href="{file(page,lang)}"><small>{series}</small><h2>{esc(title)} ↗</h2>{esc(summary)}</a>')
         pages[file(page,lang)] = page_html(page,lang,title,"<article>"+entry+cta+"</article>")
     pages[file("blog",lang)] = page_html("blog",lang,t[2],'<div class="items">'+"".join(entries)+"</div>")
     pages[file("index",lang)] = portal.build(portal_data,lang,languages,ui,file,links,entries,studio_labels[lang],accounts)
