@@ -23,7 +23,10 @@ def studio_cover(lang, labels):
       <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="portrait" aria-hidden="true">
         <div class="moon"></div><div class="trail"></div>
-        <img src="img/pawfun-cat-still.png" width="1024" height="1024" alt="" fetchpriority="high">
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="img/pawfun-cat-still.png">
+          <img src="img/npc_cat_idle.gif" width="1024" height="1024" alt="" fetchpriority="high">
+        </picture>
         <div class="sparkles"><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="intro">
@@ -75,7 +78,7 @@ def build(data,lang,languages,ui,file,links,entries,labels,accounts):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b30">
 <title>PawFun Studios | {e(t[1])}</title>
-{links("index")}<link rel="stylesheet" href="portal.css?v=paw1"></head>
+{links("index")}<link rel="stylesheet" href="portal.css?v=paw2"></head>
 <body id="home"><header><div class="bar">{logo}
 <nav id="primary"><a href="#home" aria-current="location">{home}</a><a href="#games">{e(t[1])}</a><a href="{blog}">{e(t[2])}</a><a href="#studio">{e(labels[15])}</a></nav>
 <details><summary>{globe}{e(t[0])}</summary><div>{options}</div></details>

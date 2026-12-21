@@ -198,7 +198,9 @@ a.card:hover,.row a:hover,.entry:hover{color:#00735f}
  .actions svg{width:15px}.future .motif b{font-size:75cqw}
 }
 @media(orientation:landscape) and (max-height:550px){
- :root{--bar:54px}.hero{height:max(320px,100svh - var(--bar))}
+ :root{--bar:54px}.hero{height:max(252px,100svh - var(--bar))}
+ .opener .portrait{height:min(91%,53vw);top:47%}
+ .opener .intro{padding-bottom:28px}
  .live{padding:10px 2% 52px 0;grid-template-columns:45% 55%;row-gap:8px}
  .character{width:49%}.controls{bottom:2px}
  .actions a{font-size:12px;padding:8px 12px;min-height:44px}.actions{flex-wrap:wrap}

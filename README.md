@@ -22,7 +22,7 @@ git diff --check
 
 ### 首页封面
 
-首屏用 `img/npc_cat_idle.gif` 的原始首帧 `img/pawfun-cat-still.png`、原有山景 `img/computer_bg.png` 和 CSS 星轨。六种语言的品牌口号和按钮来自 `_studio/content/studio.json`，换行位置在 `_studio/portal.py` 的 `studio_cover`。品牌封面在游戏轮播前，游戏链接仍从 `#slide-1` 开始。
+电脑和手机首屏直接播放原版 `img/npc_cat_idle.gif`，搭配原有山景 `img/computer_bg.png` 和 CSS 星轨。系统启用「减少动态效果」时，浏览器改用首帧 `img/pawfun-cat-still.png`。六种语言的品牌口号和按钮来自 `_studio/content/studio.json`，换行位置在 `_studio/portal.py` 的 `studio_cover`。品牌封面在游戏轮播前，游戏链接仍从 `#slide-1` 开始。
 
 ### 游戏预告
 

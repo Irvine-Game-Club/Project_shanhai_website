@@ -48,7 +48,10 @@ for current in pages:
     assert html.count('rel="alternate"')==6
     if current.name.startswith("index"):
         assert html.count('class="card"')==len(games) and html.count('class="dot"')==len(games)+1
-        assert html.count('class="slide opener"')==1 and html.count('src="img/pawfun-cat-still.png"')==1
+        assert html.count('class="slide opener"') == 1
+        cover = html.split('class="slide opener"', 1)[1].split('</section>', 1)[0]
+        assert '<img src="img/npc_cat_idle.gif" width="1024" height="1024"' in cover
+        assert 'media="(prefers-reduced-motion: reduce)" srcset="img/pawfun-cat-still.png"' in cover
         assert html.count('aria-pressed="true"') == 1 and 'class="intro"' in html
         assert 'class="gate partnerships" data-panel="business"' in html
         assert 'class="gate join"' not in html
