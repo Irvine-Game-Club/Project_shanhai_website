@@ -18,6 +18,7 @@ def read(p):
 sys.path.insert(0,str(ROOT/"_studio"))
 import portal, studio
 portal_data = read(src/"portal.json")
+show_first = any(g.get("page") == "shanhai" and portal.revealed(g) for g in portal_data["games"])
 catalog = read(src/"content.json")
 ui = read(src/"alpha.json")
 accounts = read(src/"social.json")
@@ -48,11 +49,11 @@ def nav(page,lang):
 
 
 def page_html(page,lang,title,content):
-    footer = "PawFun Studios" if page.startswith("post-studio-") else "PawFun Studios · 山海事务管理局 / Mountain &amp; Sea Agency"
+    footer = "PawFun Studios" if not show_first or page.startswith("post-studio-") else "PawFun Studios · 山海事务管理局 / Mountain &amp; Sea Agency"
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} | PawFun Studios</title>{links(page)}
-<link rel="stylesheet" href="pawfun.css"></head><body>{nav(page,lang)}
+<link rel="stylesheet" href="pawfun.css?v=teaser1"></head><body>{nav(page,lang)}
 <header class="cover"><h1>{esc(title)}</h1></header><main>{content}</main>
 <footer>{footer}</footer></body></html>"""
 
@@ -73,7 +74,12 @@ for lang,t in languages.items():
         'if (["file:","http:"].includes(location.protocol) || !["pawfunstudios.com","www.pawfunstudios.com"].includes(location.hostname)) {'
         'alphaMessage.textContent='+json.dumps(labels[10])+';alphaSubmit.disabled=false;alphaSubmit.textContent='+
         json.dumps(labels[3])+';return;} const formData = new FormData(alphaForm);')
-    pages[file("shanhai",lang)] = html.replace("</script>",'if(location.hash==="#alpha") openAlphaModal();</script>')
+    if show_first:
+        pages[file("shanhai",lang)] = html.replace("</script>",'if(location.hash==="#alpha") openAlphaModal();</script>')
+    else:
+        soon = portal_data["labels"][lang][2]
+        games = f'<article><a class="button" href="{file("index",lang)}#games">{esc(t[1])} →</a></article>'
+        pages[file("shanhai",lang)] = page_html("shanhai",lang,soon,games)
     entries = []
     for slug,post in posts.items():
         if not re.fullmatch("[a-z0-9-]+",slug):
@@ -88,9 +94,12 @@ for lang,t in languages.items():
             heading, text = body[-1]
             body[-1] = (heading, text.removesuffix("\n\n" + email))
             cta = f'<a class="button" href="mailto:{esc(email)}">{esc(email)} →</a>'
-        else:
+        elif show_first:
             series = "Mountain &amp; Sea Agency"
             cta = f'<a class="button" href="{file("shanhai",lang)}#alpha">{esc(labels[0])} →</a>'
+        else:
+            series = "PawFun Studios"
+            cta = f'<a class="button" href="{file("index",lang)}#games">{esc(t[1])} →</a>'
         entry = "".join(f'<h2>{esc(h)}</h2><p>{esc(p)}</p>' for h,p in body)
         summary = body[0][1][:110] + ("…" if len(body[0][1]) > 110 else "")
         entries.append(f'<a class="entry" href="{file(page,lang)}"><small>{series}</small><h2>{esc(title)} ↗</h2>{esc(summary)}</a>')

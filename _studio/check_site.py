@@ -2,9 +2,11 @@ from pathlib import Path
 from html import escape
 from html.parser import HTMLParser
 from urllib.parse import urlsplit
-import re, json
+import re, json, sys
 
 site = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(site/"_studio"))
+import portal
 class Parser(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -28,11 +30,20 @@ class Parser(HTMLParser):
 
 accounts = json.loads((site/"_studio/content/social.json").read_text("utf8"))
 pages = list(site.glob("*.html"))
-games = json.loads((site/"_studio/content/portal.json").read_text("utf8"))["games"]
+data = json.loads((site/"_studio/content/portal.json").read_text("utf8"))
+games = data["games"]
+announced = [g for g in games if portal.revealed(g)]
+show_first = any(g.get("page") == "shanhai" for g in announced)
 assert len(pages)>=24
 for current in pages:
     html = current.read_text("utf8")
     Parser().feed(html)
+    lang = re.search(r'<html lang="([^"]+)"',html)[1]
+    soon = data["labels"][lang][2]
+    if not show_first:
+        for private in ("Mountain &amp; Sea Agency", "山海事务管理局", "山海事務管理局", "#alpha",
+                        "openAlphaModal", "img/shanhai", "img/title.png", "forms.gle", "docs.google.com/forms"):
+            assert private not in html, (current.name, private)
     assert html.count('src="img/pawfun-white.png"') == (2 if current.name.startswith("index") else 1)
     assert html.count('rel="alternate"')==6
     if current.name.startswith("index"):
@@ -54,14 +65,20 @@ for current in pages:
             assert social.count(prefix + icon) == 1, (current.name, network)
         assert html.split('class="wrap gateways">',1)[1].split('</section>',1)[0].count("<small>")==2
         assert html.count("<dialog ") == 2 and html.count('data-panel=') == 2
-        assert html.count('mailto:pawfunstudios@gmail.com')==4
+        assert html.count('mailto:pawfunstudios@gmail.com')==(4 if show_first else 3)
         assert 'aria-controls="primary"' in html and 'id="primary"' in html
-        assert 'srcset="img/shanhai_mobile_bg_121_full12.png"' in html
+        assert html.count('class="slide live"')==len(announced)
+        assert html.count(f'<h1>{soon}</h1>')==len(games)-len(announced)
+        assert html.count(f'<strong>{soon}</strong>')==len(games)-len(announced)
+        for game in announced:
+            assert f'srcset="{game.get("mobile", game["art"])}"' in html
         ids = re.findall(r'\bid="([^"]+)"',html)
         assert len(ids)==len(set(ids))
         for target in re.findall(r'aria-labelledby="([^"]+)"',html):
             assert target in ids
-    if current.name.startswith("shanhai"):
+    if current.name.startswith("shanhai") and not show_first:
+        assert f'<h1>{soon}</h1>' in html and '<form' not in html
+    elif current.name.startswith("shanhai"):
         assert html.index("location.hostname")<html.index("await fetch")
         assert 'location.hash==="#alpha"' in html
     for path in re.findall(r"url\(['\"]?(img/[^)'\"]+)",html):

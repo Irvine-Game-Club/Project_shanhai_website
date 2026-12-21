@@ -6,6 +6,10 @@ globe = """<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="c
 arrow = """<svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>"""
 
 
+def revealed(game):
+    return bool(game.get("page")) and game.get("revealed", True) is True
+
+
 def build(data,lang,languages,ui,file,links,entries,labels,accounts):
     t = languages[lang]
     home,visit,soon,more,nxt,prev = map(e,data["labels"][lang])
@@ -13,15 +17,16 @@ def build(data,lang,languages,ui,file,links,entries,labels,accounts):
     logo = f'<a class="brand" href="#home">{wordmark}</a>'
     options = "".join(f'<a lang="{k}" hreflang="{k}" href="{file("index",k)}" aria-current="{str(k==lang).lower()}">{e(v[0])}</a>' for k,v in languages.items())
     blog = file("blog",lang)
-    footer = studio.build(labels,t,home,e(ui[lang][0]),file("shanhai",lang),blog,
+    show_first = any(g.get("page") == "shanhai" and revealed(g) for g in data["games"])
+    footer = studio.build(labels,t,home,e(ui[lang][0]),file("shanhai",lang) if show_first else None,blog,
                           file("post-playtest-feedback",lang),back,logo,arrow,accounts,lang)
     slides,cards,dots = [],[],[]
     for i,g in enumerate(data["games"]):
         num = f"{i+1:02}"
-        name = e(g.get(lang,g.get("name",soon)))
-        kind = "violet" if i%2 else "tide"
+        name = e(g.get(lang,g.get("name",""))) if revealed(g) else soon
+        kind = ("orbit", "violet", "tide")[i % 3]
         hidden = "hidden" if i else ""
-        if "page" in g:
+        if revealed(g):
             url = file(g["page"],lang)
             art,character,title = (e(g[k]) for k in ("art","character","logo"))
             portrait = e(g.get("mobile",art))
@@ -38,14 +43,14 @@ def build(data,lang,languages,ui,file,links,entries,labels,accounts):
               <strong>{name}{arrow}</strong></a>""")
         else:
             motif = f'<div aria-hidden="true" class="motif"><i></i><b>{num}</b><i></i></div>'
-            slides.append(f'<section class="slide future {kind}" {hidden}>{motif}<div><small>PAWFUN STUDIOS　/　{num}</small><h2>{name}</h2></div></section>')
+            slides.append(f'<section class="slide future {kind}" {hidden}>{motif}<div class="teaser"><small>PAWFUN STUDIOS　/　{num}</small><h1>{name}</h1></div></section>')
             cards.append(f'<div class="card"><div class="art {kind}">{motif}<span class="number">{num}</span></div><strong>{name}</strong></div>')
         dots.append(f'<button class="dot" aria-label="{num} {name}" aria-pressed="{str(not i).lower()}"></button>')
     return f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b30">
 <title>PawFun Studios | {e(t[1])}</title>
-{links("index")}<link rel="stylesheet" href="portal.css"></head>
+{links("index")}<link rel="stylesheet" href="portal.css?v=teaser1"></head>
 <body id="home"><header><div class="bar">{logo}
 <nav id="primary"><a href="#home" aria-current="location">{home}</a><a href="#games">{e(t[1])}</a><a href="{blog}">{e(t[2])}</a><a href="#studio">{e(labels[15])}</a></nav>
 <details><summary>{globe}{e(t[0])}</summary><div>{options}</div></details>
@@ -56,6 +61,6 @@ def build(data,lang,languages,ui,file,links,entries,labels,accounts):
 <span class="counter">01</span>{''.join(dots)}<span>{len(slides):02}</span><button aria-label="{nxt}" id="next">{arrow}</button></div></div>
 <section class="wrap" id="games"><div class="row"><h2>{directory}</h2><span class="count">01 — {len(cards):02}</span></div><div class="cards">{''.join(cards)}</div></section>
 <section class="wrap news"><div class="row"><h2>{journal}</h2><a href="{blog}">{more}{arrow}</a></div>
-<div class="stories"><img loading="lazy" src="img/no_008.png" alt="">{''.join(entries[:3])}</div></section></main>
+<div class="stories">{'<img loading="lazy" src="img/no_008.png" alt="">' if show_first else ''}{''.join(entries[:3])}</div></section></main>
 {footer}
 <script src="portal.js"></script></body></html>"""

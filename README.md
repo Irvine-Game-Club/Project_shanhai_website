@@ -20,6 +20,10 @@ git status --short
 git diff --check
 ~~~
 
+### 游戏预告
+
+将 `_studio/content/portal.json` 中的游戏设为 `"revealed": false` 可保留游戏配置并在首页显示本地化的「敬请期待」。只有 id 的项目也显示占位。首款游戏隐藏时，旧详情页显示预告，官网不再提供该游戏的试玩入口。正式公布时将其设为 true，重新构建并运行检查。此开关只控制生成页面，原素材、模板和 Git 历史仍保留在仓库。
+
 ### 页脚社交账号
 
 在 _studio/content/social.json 中填入各平台公开主页的 HTTPS 链接。留空时图标置灰且不可点击。重新生成后检查六语言页面。页脚使用四组带文字的社交入口，手机端每行两组。分类和显示名称在 _studio/studio.py 维护。小黑盒、抖音、TapTap 使用各自官网图标，其余图标来自 [Simple Icons v13](https://github.com/simple-icons/simple-icons/tree/13.0.0)，保存在 img/social 中，无需外部 CDN。合作、招聘、测试说明由 _studio/content/studio.json 维护。

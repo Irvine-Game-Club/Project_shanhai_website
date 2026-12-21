@@ -2,6 +2,7 @@
   "games": [
     {
       "id": "shanhai",
+      "revealed": false,
       "name": "Mountain & Sea Agency",
       "zh-Hans": "山海事务管理局",
       "zh-Hant": "山海事務管理局",

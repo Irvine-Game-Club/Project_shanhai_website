@@ -65,13 +65,16 @@ def build(labels,nav,home,alpha,game,blog,guide,back,logo,arrow,accounts,lang):
         <h2 id="{key}-title">{title}</h2>{content}</dialog>"""
     def mail(subject):
         return f'<a class="contact" href="mailto:{contact}?subject={quote("PawFun Studios - "+subject)}">{contact}{arrow}</a>'
-    panels = [
-        panel("about",about,f"""<p>{intro}</p><a class="contact" href="{game}">{first}{arrow}</a>
-        <details><summary>{careers}</summary><p>{job_text}</p>{mail("Careers")}</details>
-        <details><summary>{help_title}</summary><h3>{q1}</h3><p>{a1}</p>
+    first_link = (f'<a class="contact" href="{game}">{first}{arrow}</a>' if game else
+                  f'<a class="contact" href="#games" onclick="this.closest(\'dialog\').close()">{games}{arrow}</a>')
+    playtest = f"""<details><summary>{help_title}</summary><h3>{q1}</h3><p>{a1}</p>
         <a class="contact" href="{game}#alpha">{alpha}{arrow}</a>
         <h3>{q2}</h3><p>{a2}</p><a class="contact" href="{guide}">{guide_text}{arrow}</a></details>
-        <details><summary>{privacy}</summary><p>{privacy_text}</p>{mail("Alpha - Email preferences")}</details>"""),
+        <details><summary>{privacy}</summary><p>{privacy_text}</p>{mail("Alpha - Email preferences")}</details>""" if game else ""
+    panels = [
+        panel("about",about,f"""<p>{intro}</p>{first_link}
+        <details><summary>{careers}</summary><p>{job_text}</p>{mail("Careers")}</details>
+        {playtest}"""),
         panel("business",partnerships,f'<p>{biz_text}</p>'+mail("Game demo or partnership"))
     ]
     return f"""<section class="cosmos" id="studio" aria-label="{studio}">
