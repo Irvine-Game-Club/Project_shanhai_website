@@ -78,7 +78,7 @@ def build(data,lang,languages,ui,file,links,entries,labels,accounts):
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101b30">
 <title>PawFun Studios | {e(t[1])}</title>
-{links("index")}<link rel="stylesheet" href="portal.css?v=paw2"></head>
+{links("index")}<link rel="stylesheet" href="portal.css?v=paw3"></head>
 <body id="home"><header><div class="bar">{logo}
 <nav id="primary"><a href="#home" aria-current="location">{home}</a><a href="#games">{e(t[1])}</a><a href="{blog}">{e(t[2])}</a><a href="#studio">{e(labels[15])}</a></nav>
 <details><summary>{globe}{e(t[0])}</summary><div>{options}</div></details>

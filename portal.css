@@ -273,7 +273,7 @@ dialog p{line-height:1.8;color:#405267}
 }
 
 .social{
- display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
  width:min(100%,920px);margin:24px auto 8px;padding:34px 0;
  border-block:1px solid #ffffff1f
 }
@@ -289,10 +289,11 @@ dialog p{line-height:1.8;color:#405267}
 .social a:hover,.social a:focus-visible{color:var(--mint)}
 .social a:hover img:not([src$=".svg"]){filter:none}
 @media(max-width:800px){
- .social{grid-template-columns:repeat(2,minmax(0,1fr));width:min(100%,470px);gap:24px 14px;padding:26px 0}
+ .social{grid-template-columns:1fr;width:min(100%,390px);gap:20px;padding:26px 0}
+ .social ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
  .social h2{font-size:14px;margin-bottom:6px;overflow-wrap:anywhere}
  .social a,.social span{font-size:13px;gap:9px}
- .social section{width:min(100%,146px)}
+ .social section{width:100%}
  .social img{width:18px;height:18px}
 }
 dialog details{border-top:1px solid #d9e4ef;margin:12px 0 0}

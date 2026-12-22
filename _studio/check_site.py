@@ -60,7 +60,8 @@ for current in pages:
         assert re.sub(r' aria-current="location"', '',top)==bottom.strip()
         assert html.count('src="img/social/') == len(accounts)
         social = html.split('<div class="social">',1)[1].split('</div>',1)[0]
-        assert social.count("<section>")==4 and social.count("<li>")==len(accounts)
+        assert "linkedin" not in social.lower() and "xiaohongshu.svg" in social
+        assert social.count("<section>")==3 and social.count("<li>")==len(accounts)
         assert social.count('aria-disabled="true"')==sum(not v for v in accounts.values())
         assert len(re.findall(r'<img src="img/social/[^>]+>[^<]+',social))==len(accounts)
         for network, url in accounts.items():
